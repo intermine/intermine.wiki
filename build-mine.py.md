@@ -54,8 +54,7 @@ Options are as follows
 If accepted, then this script will need to be made available to all mines.  At the moment, this can be done on a test basis by:
 
 ```
-$ cp build-mine.py $NEW_MINE
-$ cp -r interminepy $NEW_MINE
+$ cp -r build-mine.py requirements.txt interminepy $NEW_MINE
 ```
 
 Any updates (e.g. if a bug was found in build-mine.py or interminepy files) would have to be done manually.  Also, if the script is being used for the first time, then one has to install the Python modules, though the old project_build Perl script had the same issue.
