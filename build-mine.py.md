@@ -29,6 +29,9 @@ optional arguments:
   -h, --help            show this help message and exit
   -c CHECKPOINTS_LOCATION, --checkpoints-location CHECKPOINTS_LOCATION
                         The location for reading/writing database checkpoints
+  -r, --reset           Reset the build. This will delete all existing
+                        checkpoints from the checkpoint location and start the
+                        mine build from the beginning.
   --dry-run             Dont actually build anything, just show the commands
                         that would be executed
   --fbt, --force-backend-termination
@@ -47,6 +50,7 @@ This will build the mine using the database connection details in ~/.intermine/b
 Options are as follows
 
 * *-c, --checkpoints-location* if any filesystem path is given, then checkpoints will be database dumps in this path, and any existing dumps will be re-used to restart the mine building process.  If this is the special string `:database:` (which is the default), then the database itself will be used for checkpoint data, as discussed above.
+* *-r, --reset* if set, then any previous checkpoints in the database or on the filesystem, depending on checkpoints location setting, will be deleted before mine building begins
 * *--dry-run* if set, then commands will be shown but not executed
 * *--fbt, --force-backend-termination* as above, this will periodically run the postgres command `pg_terminate_backend` to try and close connections (to avoid running out or issues with wiping databases). This may be helpful if an InterMine source is opening many connections but not closing them properly.
 
