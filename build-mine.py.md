@@ -6,7 +6,7 @@ As such, it currently only exists in the [biotestmine](https://github.com/interm
 
 The script aims to provide a single command for integrate all the data required to produce a mine.  As such, it will
 
-* Create databases if necessary (production, user profile and intermediate items databases).
+* Create databases if necessary (production and intermediate items databases).  The userprofiles database is not created by this script (this process has yet to be documented).
 * Integrate all the sources listed in the mine's `project.xml` control file, and run the necessary post-processes to create the search index, etc.
 * Do checkpoint database copys to Postgres itself or the filesystem at points controlled by the `project.xml` file. These checkpoints can later be used by the script to resume an incomplete or failed build.
 
