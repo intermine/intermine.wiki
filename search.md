@@ -29,6 +29,10 @@ This occurs during the building of the database for a particular InterMine insta
 
 When the index is first required, for example by a user entering a keyword to search or invocation of the search webservice, the index is lazily deserialized from the intermine_metadata table and reconstituted to memory (this is why it takes a long time for this page to load when the webapp has just been restarted, and there are difficulties for users with large indexes).  Thereafter, in the case of a query from the webapp, the execute() method executes the search and returns the results to the user.
 
+# Other information
+## Facets
+Because InterMine's search code is so ancient, it doesn't use Lucene facets (which I think were introduced around v4), but rather a third-party package called Bobo facets which is no longer maintained.  Any updating of the code will need to move search to using Lucene/ElasticSearch/Solr facets.
+
 # The future
 
 We can't keep using this ancient version of Lucene, we have to upgrade in some way.  I (justincc) currently see 3 choices).
