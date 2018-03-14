@@ -23,4 +23,17 @@ There are two phases to InterMine search, the index construction phase and the o
 
 ## Index construction phase
 
-This occurs during the building of the database for a particular InterMine instance (e.g. Wormmine, Flymine, Humanmine, etc.).  After the main build process, InterMine runs a series of [post-processing tasks](http://intermine.readthedocs.io/en/latest/database/database-building/post-processing/).  One of these is the `create-search-index` task which creates the Lucene index.  Chief players here are `InterMineObjectFetcher` which is an independent process that retrieves each InterMineObject and 
+This occurs during the building of the database for a particular InterMine instance (e.g. Wormmine, Flymine, Humanmine, etc.).  After the main build process, InterMine runs a series of [post-processing tasks](http://intermine.readthedocs.io/en/latest/database/database-building/post-processing/).  One of these is the `create-search-index` task which creates the Lucene index.  Chief players here are `InterMineObjectFetcher` which is an independent process that retrieves each InterMineObject and creates a Lucene document that is placed onto a queue, and `KeywordSearch` which takes those documents and puts them into a Lucene index, before serialising that index to the intermine_metadata table in the mine's Postgres database, under the `search` key.
+
+## Operational phase
+
+When the index is first required, for example by a user entering a keyword to search or invocation of the search webservice, the index is lazily deserialized from the intermine_metadata table and reconstituted to memory (this is why it takes a long time for this page to load when the webapp has just been restarted, and there are difficulties for users with large indexes).  Thereafter, in the case of a query from the webapp, the execute() method executes the search and returns the results to the user.
+
+# The future
+
+We can't keep using this ancient version of Lucene, we have to upgrade in some way.  I (justincc) currently see 3 choices).
+
+* **Update our embedded Lucene**
+  * **pro** - Simplest for out-of-the-box users - no independent process to manage.
+  * **pro** - More sophisticated users are still stuck with an embedded Lucene
+  * **pro** - the simplest solution that's known to work (no need for InterMine/operator to do process managment).
