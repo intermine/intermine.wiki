@@ -39,5 +39,7 @@ We can't keep using this ancient version of Lucene, we have to upgrade in some w
 
 * **Update our embedded Lucene**
   * **pro** - Simplest for out-of-the-box users - no independent process to manage.
-  * **pro** - More sophisticated users are still stuck with an embedded Lucene
   * **pro** - the simplest solution that's known to work (no need for InterMine/operator to do process managment).
+  * **con** - More sophisticated users are still stuck with an embedded Lucene, they can't put InterMine search data into their own ES/Solr instance with other biological search data, etc.
+  * **con** - Embedding Lucene is not a common solution nowadays, and so will be more difficult to maintain.
+  * **con** - Will prevent use of ES/Solr tooling by ourselves and mine operators (for search analysis, diagnostics, etc.)
